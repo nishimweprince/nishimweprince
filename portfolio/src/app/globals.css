@@ -493,6 +493,117 @@ a {
   font-size: 0.8rem;
 }
 
+.live-desks {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.live-desks__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.live-desks__note {
+  color: var(--foreground-tertiary);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+}
+
+.live-desks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--border);
+}
+
+.live-desks__grid a {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 150ms ease;
+}
+
+.live-desks__grid a:hover {
+  background: var(--surface);
+}
+
+.live-desks__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--foreground-secondary);
+  font-size: 0.8rem;
+}
+
+.live-desks__mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--foreground-tertiary);
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.live-desks__mode::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid var(--foreground-secondary);
+  border-radius: 999px;
+  content: '';
+}
+
+.live-desks__mode--live::before {
+  border-color: var(--foreground);
+  background: var(--foreground);
+}
+
+.live-desks__grid strong {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.live-desks__detail {
+  color: var(--foreground-secondary);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.live-desks__host {
+  overflow: hidden;
+  color: var(--foreground-tertiary);
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 64rem) {
+  .live-desks__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 47rem) {
+  .live-desks__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .live-desks__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .page-section {
   padding: clamp(7rem, 12vw, 11rem) clamp(1.5rem, 5vw, 5rem);
   border-top: 1px solid var(--border);

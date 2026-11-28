@@ -1,4 +1,5 @@
 import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { liveDesks } from '@/constants/liveDesks.constants';
 
 const contactItems = [
   { label: 'Email', value: 'princeelysee@gmail.com', href: 'mailto:princeelysee@gmail.com' },
@@ -56,6 +57,26 @@ export default function Header() {
           </a>
         ))}
       </address>
+
+      <section className="live-desks" aria-labelledby="live-desks-title">
+        <div className="live-desks__head">
+          <p id="live-desks-title" className="eyebrow">Live dashboards · open to visit</p>
+          <p className="live-desks__note">What is running right now, updated in real time.</p>
+        </div>
+        <div className="live-desks__grid">
+          {liveDesks.map((desk) => (
+            <a key={desk.host} href={`https://${desk.host}`} target="_blank" rel="noopener noreferrer">
+              <span className="live-desks__meta">
+                <span className={`live-desks__mode live-desks__mode--${desk.mode.toLowerCase()}`}>{desk.mode}</span>
+                <FaArrowUpRightFromSquare className="inline-icon" aria-hidden="true" />
+              </span>
+              <strong>{desk.title}</strong>
+              <span className="live-desks__detail">{desk.detail}</span>
+              <span className="live-desks__host">{desk.host}</span>
+            </a>
+          ))}
+        </div>
+      </section>
     </header>
   );
 }
